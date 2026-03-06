@@ -1,0 +1,114 @@
+﻿{% extends 'base.html' %}
+{% block title %}Company Dashboard{% endblock %}
+{% block content %}
+<h1>Company Dashboard</h1>
+
+<section class="panel">
+    <h2>Company Profile</h2>
+    <form method="post" action="{{ url_for('update_company_profile') }}">
+        <label>Company Name</label>
+        <input type="text" name="company_name" value="{{ profile.company_name }}" required>
+
+        <label>Industry</label>
+        <input type="text" name="industry" value="{{ profile.industry }}">
+
+        <label>Website</label>
+        <input type="url" name="website" value="{{ profile.website }}">
+
+        <label>Description</label>
+        <textarea name="description" rows="4">{{ profile.description }}</textarea>
+
+        <button type="submit" class="btn">Save Profile</button>
+    </form>
+</section>
+
+<section class="panel">
+    <h2>Create Job</h2>
+    <form method="post" action="{{ url_for('create_job') }}">
+        <label>Job Title</label>
+        <input type="text" name="title" required>
+
+        <label>Location</label>
+        <input type="text" name="location" required>
+
+        <label>Stipend / Salary</label>
+        <input type="text" name="stipend">
+
+        <label>Description</label>
+        <textarea name="description" rows="4" required></textarea>
+
+        <button type="submit" class="btn">Post Job</button>
+    </form>
+</section>
+
+<section class="panel">
+    <h2>Your Jobs</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for job in jobs %}
+                    <tr>
+                        <td>{{ job.title }}</td>
+                        <td>{{ 'Active' if job.is_active else 'Closed' }}</td>
+                        <td>{{ job.created_at.strftime('%Y-%m-%d') }}</td>
+                        <td>
+                            <form method="post" action="{{ url_for('toggle_job', job_id=job.id) }}">
+                                <button class="btn btn-small" type="submit">{{ 'Close' if job.is_active else 'Reopen' }}</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="4">No jobs posted.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>Applications Received</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Job</th>
+                    <th>Student</th>
+                    <th>Cover Letter</th>
+                    <th>Status</th>
+                    <th>Update</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for app in applications %}
+                    <tr>
+                        <td>{{ app.job.title }}</td>
+                        <td>{{ app.student.full_name }} ({{ app.student.email }})</td>
+                        <td>{{ app.cover_letter[:110] }}{% if app.cover_letter|length > 110 %}...{% endif %}</td>
+                        <td>{{ app.status }}</td>
+                        <td>
+                            <form method="post" action="{{ url_for('update_application_status', app_id=app.id) }}">
+                                <select name="status">
+                                    {% for s in ['pending','shortlisted','selected','rejected'] %}
+                                        <option value="{{ s }}" {% if s == app.status %}selected{% endif %}>{{ s }}</option>
+                                    {% endfor %}
+                                </select>
+                                <button class="btn btn-small" type="submit">Save</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="5">No applications received yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

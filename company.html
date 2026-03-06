@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Company Portal - CA Bridge{% endblock %}
+{% block content %}
+<section class="hero hero-company">
+    <div>
+        <p class="section-kicker">Company Portal</p>
+        <h1>Hire Skilled Students Easily</h1>
+        <p class="section-subtitle">Post jobs, review verified profiles, and close quality hires faster with structured workflows.</p>
+        <div class="hero-actions">
+            <a class="btn" href="{{ url_for('company_dashboard') if current_user.is_authenticated and current_user.role == 'company' else url_for('register') }}">Post a Job</a>
+        </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+        <div class="visual-card"><h4>Fast Pipeline</h4><p>Move from job post to shortlist in a single dashboard.</p></div>
+    </div>
+</section>
+
+<section class="section-block">
+    <h2>Why Hire From Us</h2>
+    <div class="feature-grid four-col">
+        <article class="info-card"><div class="icon-badge">VS</div><h3>Verified Students</h3><p>Profiles include role-relevant details for evaluation.</p></article>
+        <article class="info-card"><div class="icon-badge">SM</div><h3>Smart Matching</h3><p>Candidate discovery based on required skills and role fit.</p></article>
+        <article class="info-card"><div class="icon-badge">FH</div><h3>Fast Hiring</h3><p>Reduce screening time with structured application data.</p></article>
+        <article class="info-card"><div class="icon-badge">AI</div><h3>AI Resume Screening</h3><p>Prioritize high-potential candidates quickly and reliably.</p></article>
+    </div>
+</section>
+
+<section class="section-block">
+    <h2>Hiring Process</h2>
+    <div class="process-grid four-col">
+        <article class="process-card"><span>1</span><h3>Create Company Profile</h3></article>
+        <article class="process-card"><span>2</span><h3>Post Job</h3></article>
+        <article class="process-card"><span>3</span><h3>Review Applicants</h3></article>
+        <article class="process-card"><span>4</span><h3>Hire Candidates</h3></article>
+    </div>
+</section>
+
+<section class="section-block">
+    <h2>Top Students Showcase</h2>
+    <div class="slider-track auto-slide">
+        <article class="student-card"><div class="avatar">RM</div><h4>Riya Malhotra</h4><p class="meta">Financial Analyst Track</p></article>
+        <article class="student-card"><div class="avatar">DG</div><h4>Dev Gupta</h4><p class="meta">Data & Risk Analyst</p></article>
+        <article class="student-card"><div class="avatar">PS</div><h4>Pooja Sinha</h4><p class="meta">Audit & Compliance</p></article>
+        <article class="student-card"><div class="avatar">RM</div><h4>Riya Malhotra</h4><p class="meta">Financial Analyst Track</p></article>
+    </div>
+</section>
+
+<section class="cta-banner">
+    <h2>Build Your Next Team with Confidence</h2>
+    <div class="hero-actions">
+        <a class="btn" href="{{ url_for('register') }}">Start Hiring Today</a>
+    </div>
+</section>
+{% endblock %}

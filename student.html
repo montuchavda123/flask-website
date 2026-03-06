@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}Student Portal - CA Bridge{% endblock %}
+{% block content %}
+<section class="hero hero-student">
+    <div>
+        <p class="section-kicker">Student Portal</p>
+        <h1>Find Your Dream Job</h1>
+        <p class="section-subtitle">Explore curated opportunities, strengthen your profile, and move from applications to offers with confidence.</p>
+        <div class="hero-actions">
+            <a class="btn" href="{{ url_for('student_dashboard') if current_user.is_authenticated and current_user.role == 'student' else url_for('register') }}">Upload Resume</a>
+        </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+        <div class="visual-card"><h4>Profile Strength</h4><p>Complete your profile to improve match quality.</p></div>
+    </div>
+</section>
+
+<section class="section-block">
+    <h2>Job Categories</h2>
+    <div class="feature-grid five-col">
+        <article class="info-card"><div class="icon-badge">IT</div><h3>IT</h3></article>
+        <article class="info-card"><div class="icon-badge">FN</div><h3>Finance</h3></article>
+        <article class="info-card"><div class="icon-badge">MK</div><h3>Marketing</h3></article>
+        <article class="info-card"><div class="icon-badge">DS</div><h3>Data Science</h3></article>
+        <article class="info-card"><div class="icon-badge">EN</div><h3>Engineering</h3></article>
+    </div>
+</section>
+
+<section class="section-block">
+    <h2>Latest Jobs</h2>
+    <div class="job-row">
+        <article class="job-card"><div class="logo-chip">TC</div><h4>Junior Analyst</h4><p class="meta">TechCore | Bangalore</p><a class="btn btn-small" href="{{ url_for('index') }}">Apply</a></article>
+        <article class="job-card"><div class="logo-chip">FN</div><h4>Finance Associate</h4><p class="meta">Finova | Mumbai</p><a class="btn btn-small" href="{{ url_for('index') }}">Apply</a></article>
+        <article class="job-card"><div class="logo-chip">DM</div><h4>Marketing Intern</h4><p class="meta">DigitalMint | Delhi</p><a class="btn btn-small" href="{{ url_for('index') }}">Apply</a></article>
+    </div>
+</section>
+
+<section class="section-block">
+    <h2>Student Testimonials</h2>
+    <div class="slider-track auto-slide">
+        <article class="testimonial-card"><div class="avatar">KP</div><h4>Kriti Paul</h4><p class="meta">Nirma University</p><p>"I landed my first role after following interview guidance resources."</p></article>
+        <article class="testimonial-card"><div class="avatar">AR</div><h4>Arjun Rao</h4><p class="meta">NMIMS</p><p>"The platform made it simple to apply and monitor responses."</p></article>
+        <article class="testimonial-card"><div class="avatar">SD</div><h4>Sara Dutta</h4><p class="meta">St. Xavier's</p><p>"Recommended jobs were highly relevant to my background."</p></article>
+        <article class="testimonial-card"><div class="avatar">KP</div><h4>Kriti Paul</h4><p class="meta">Nirma University</p><p>"I landed my first role after following interview guidance resources."</p></article>
+    </div>
+</section>
+
+<section class="section-block">
+    <h2>Career Resources</h2>
+    <div class="feature-grid three-col">
+        <article class="info-card"><div class="icon-badge">RT</div><h3>Resume Tips</h3><p>Learn to highlight strengths and quantify achievements.</p></article>
+        <article class="info-card"><div class="icon-badge">IP</div><h3>Interview Preparation</h3><p>Practice common questions and improve communication.</p></article>
+        <article class="info-card"><div class="icon-badge">CG</div><h3>Career Guidance</h3><p>Get role-based advice for long-term growth planning.</p></article>
+    </div>
+</section>
+{% endblock %}

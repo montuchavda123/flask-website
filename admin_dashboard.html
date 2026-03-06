@@ -1,0 +1,109 @@
+﻿{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h1>Admin Panel</h1>
+
+<section class="stats-grid">
+    <article class="card"><h3>Students</h3><p>{{ stats.students }}</p></article>
+    <article class="card"><h3>Companies</h3><p>{{ stats.companies }}</p></article>
+    <article class="card"><h3>Admins</h3><p>{{ stats.admins }}</p></article>
+    <article class="card"><h3>Active Jobs</h3><p>{{ stats.active_jobs }}</p></article>
+    <article class="card"><h3>Total Applications</h3><p>{{ stats.total_applications }}</p></article>
+</section>
+
+<section class="panel">
+    <h2>User Management</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                    <tr>
+                        <td>{{ user.full_name }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ user.role }}</td>
+                        <td>{{ 'Active' if user.is_active_user else 'Inactive' }}</td>
+                        <td>
+                            <form method="post" action="{{ url_for('toggle_user_status', user_id=user.id) }}">
+                                <button class="btn btn-small" type="submit">{{ 'Deactivate' if user.is_active_user else 'Activate' }}</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="5">No users found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>Job Management</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Company</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for job in jobs %}
+                    <tr>
+                        <td>{{ job.title }}</td>
+                        <td>{{ job.company.email }}</td>
+                        <td>{{ 'Active' if job.is_active else 'Closed' }}</td>
+                        <td>
+                            <form method="post" action="{{ url_for('admin_toggle_job', job_id=job.id) }}">
+                                <button class="btn btn-small" type="submit">{{ 'Close' if job.is_active else 'Reopen' }}</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="4">No jobs found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>All Applications</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Job</th>
+                    <th>Company</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for app in applications %}
+                    <tr>
+                        <td>{{ app.student.full_name }}</td>
+                        <td>{{ app.job.title }}</td>
+                        <td>{{ app.job.company.email }}</td>
+                        <td>{{ app.status }}</td>
+                        <td>{{ app.created_at.strftime('%Y-%m-%d') }}</td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="5">No applications found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

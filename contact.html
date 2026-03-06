@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block title %}Contact - CA Bridge{% endblock %}
+{% block content %}
+<section class="hero hero-contact">
+    <div>
+        <p class="section-kicker">Contact Us</p>
+        <h1>Get in Touch</h1>
+        <p class="section-subtitle">Reach out for product support, onboarding help, partnerships, or hiring guidance.</p>
+    </div>
+</section>
+
+<section class="section-block">
+    <h2>Contact Information</h2>
+    <div class="feature-grid four-col">
+        <article class="info-card"><div class="icon-badge">AD</div><h3>Address</h3><p>101 Career Hub, Koramangala, Bengaluru</p></article>
+        <article class="info-card"><div class="icon-badge">PH</div><h3>Phone</h3><p>+91 98765 43210</p></article>
+        <article class="info-card"><div class="icon-badge">EM</div><h3>Email</h3><p>support@cabridge.com</p></article>
+        <article class="info-card"><div class="icon-badge">OH</div><h3>Office Hours</h3><p>Mon-Fri, 9:00 AM - 6:00 PM IST</p></article>
+    </div>
+</section>
+
+<section class="section-block">
+    <h2>Send a Message</h2>
+    <form class="contact-form" method="post" action="{{ url_for('contact') }}">
+        <div class="form-grid">
+            <div>
+                <label>Name *</label>
+                <input type="text" name="name" required>
+            </div>
+            <div>
+                <label>Email *</label>
+                <input type="email" name="email" required>
+            </div>
+            <div>
+                <label>Phone</label>
+                <input type="tel" name="phone">
+            </div>
+            <div>
+                <label>Subject *</label>
+                <input type="text" name="subject" required>
+            </div>
+            <div class="full-width">
+                <label>Message *</label>
+                <textarea name="message" rows="5" required></textarea>
+            </div>
+        </div>
+        <button type="submit" class="btn">Submit</button>
+    </form>
+</section>
+
+<section class="section-block">
+    <h2>Location Map</h2>
+    <div class="map-wrap">
+        <iframe
+            title="CA Bridge Office"
+            src="https://www.google.com/maps?q=Koramangala,Bengaluru&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+</section>
+
+<section class="section-block">
+    <h2>FAQ</h2>
+    <div class="faq-wrap">
+        <details>
+            <summary>How do students apply for jobs?</summary>
+            <p>Students can create an account, complete their profile, and apply directly from job listings.</p>
+        </details>
+        <details>
+            <summary>How do companies post openings?</summary>
+            <p>Companies register, build their profile, and use the company dashboard to publish jobs.</p>
+        </details>
+        <details>
+            <summary>Are companies verified on the platform?</summary>
+            <p>Yes, admin workflows help maintain quality and trust in listings and accounts.</p>
+        </details>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,17 @@
+﻿{% extends 'base.html' %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<section class="form-card">
+    <h2>Login</h2>
+    <form method="post">
+        <label>Email</label>
+        <input type="email" name="email" required>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <button type="submit" class="btn">Login</button>
+    </form>
+    <p class="muted">Admin default login: admin@cabridge.com / admin123</p>
+</section>
+{% endblock %}

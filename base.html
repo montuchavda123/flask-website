@@ -1,0 +1,153 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}CA Bridge{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+    <div class="container nav-wrap">
+        <a class="brand" href="{{ url_for('index') }}">
+            <span class="brand-mark">CB</span>
+            <span class="brand-text">
+                <strong>CA Bridge</strong>
+                <small>Student Recruitment</small>
+            </span>
+        </a>
+        <nav class="main-nav">
+            {% if current_user.is_authenticated %}
+                {% if current_user.role == 'student' %}
+                    <a href="{{ url_for('index') }}">Home</a>
+                    <a href="{{ url_for('about') }}">About</a>
+                    <a href="{{ url_for('contact') }}">Contact</a>
+                    <a href="{{ url_for('student_dashboard') }}">Student Dashboard</a>
+                {% elif current_user.role == 'company' %}
+                    <a href="{{ url_for('index') }}">Home</a>
+                    <a href="{{ url_for('about') }}">About</a>
+                    <a href="{{ url_for('contact') }}">Contact</a>
+                    <a href="{{ url_for('company_dashboard') }}">Company Dashboard</a>
+                {% elif current_user.role == 'admin' %}
+                    <a href="{{ url_for('index') }}">Home</a>
+                    <a href="{{ url_for('about') }}">About</a>
+                    <a href="{{ url_for('student_page') }}">Student</a>
+                    <a href="{{ url_for('company_page') }}">Company</a>
+                    <a href="{{ url_for('contact') }}">Contact</a>
+                    <a href="{{ url_for('admin_dashboard') }}">Admin Panel</a>
+                {% endif %}
+                <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+                <a href="{{ url_for('index') }}">Home</a>
+                <a href="{{ url_for('about') }}">About</a>
+                <a href="{{ url_for('contact') }}">Contact</a>
+            {% endif %}
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-wrap">
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+</main>
+
+{% if not current_user.is_authenticated and request.endpoint not in ['login', 'register'] %}
+<div id="authModal" class="auth-modal" aria-hidden="true">
+    <div class="auth-modal__overlay"></div>
+    <div class="auth-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+        <h2 id="authModalTitle">Login</h2>
+        <form method="post" action="{{ url_for('login') }}" class="auth-login-form">
+            <label>Email</label>
+            <input class="auth-login-input" type="email" name="email" required>
+
+            <label>Password</label>
+            <input class="auth-login-input" type="password" name="password" required>
+
+            <div class="auth-modal__actions">
+                <button type="submit" class="btn">Login</button>
+                <a class="btn btn-outline" href="{{ url_for('register') }}">Register</a>
+                <button type="button" id="authModalCancel" class="btn btn-ghost">Cancel</button>
+            </div>
+        </form>
+        <p class="muted">Admin default login: admin@cabridge.com / admin123</p>
+        <p class="muted">New user? <a href="{{ url_for('register') }}">Create account</a></p>
+    </div>
+ </div>
+{% endif %}
+
+<footer class="site-footer">
+    <div class="container footer-grid">
+        <section>
+            <h3>CA Bridge</h3>
+            <p>Connecting students and companies with a modern hiring workflow.</p>
+        </section>
+        <section>
+            <h3>Overview</h3>
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('about') }}">About Us</a>
+            {% if current_user.is_authenticated and current_user.role == 'admin' %}
+                <a href="{{ url_for('student_page') }}">Student</a>
+                <a href="{{ url_for('company_page') }}">Company</a>
+            {% endif %}
+            <a href="{{ url_for('contact') }}">Contact Us</a>
+        </section>
+        <section>
+            <h3>Contact</h3>
+            <p>support@cabridge.com</p>
+            <p>student@cabridge.com</p>
+            <p>+91-931658109</p>
+        </section>
+        <section>
+            <h3>Address</h3>
+            <p>Career Hub, Koramangala,</p>
+            <p>Bengaluru, Karnataka, India</p>
+            <a class="footer-cta" href="{{ url_for('contact') }}">View on Map</a>
+        </section>
+    </div>
+    <div class="container footer-bottom">
+        <p>Copyright © 2026 CA Bridge. All rights reserved.</p>
+        <p>Powered by CA Bridge</p>
+    </div>
+</footer>
+{% if not current_user.is_authenticated and request.endpoint not in ['login', 'register'] %}
+<script>
+    (function () {
+        var modal = document.getElementById('authModal');
+        if (!modal) return;
+        var cancelBtn = document.getElementById('authModalCancel');
+        var overlay = modal.querySelector('.auth-modal__overlay');
+
+        function openModal() {
+            modal.classList.add('is-open');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('modal-open');
+        }
+
+        function closeModal() {
+            modal.classList.remove('is-open');
+            modal.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('modal-open');
+        }
+
+        openModal();
+
+        if (cancelBtn) {
+            cancelBtn.addEventListener('click', closeModal);
+        }
+        if (overlay) {
+            overlay.addEventListener('click', closeModal);
+        }
+    })();
+</script>
+{% endif %}
+</body>
+</html>

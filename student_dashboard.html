@@ -1,0 +1,74 @@
+﻿{% extends 'base.html' %}
+{% block title %}Student Dashboard{% endblock %}
+{% block content %}
+<h1>Student Dashboard</h1>
+
+<section class="panel">
+    <h2>Your Profile</h2>
+    <form method="post" action="{{ url_for('update_student_profile') }}">
+        <label>Course</label>
+        <input type="text" name="course" value="{{ profile.course }}">
+
+        <label>Skills (comma separated)</label>
+        <input type="text" name="skills" value="{{ profile.skills }}">
+
+        <label>Resume Link</label>
+        <input type="url" name="resume_link" value="{{ profile.resume_link }}">
+
+        <label>Bio</label>
+        <textarea name="bio" rows="4">{{ profile.bio }}</textarea>
+
+        <button type="submit" class="btn">Save Profile</button>
+    </form>
+</section>
+
+<section class="panel">
+    <h2>Available Jobs</h2>
+    <div class="grid">
+        {% for job in jobs %}
+            <article class="card">
+                <h3>{{ job.title }}</h3>
+                <p><strong>Company:</strong> {{ job.company.company_profile.company_name if job.company.company_profile else job.company.full_name }}</p>
+                <p><strong>Location:</strong> {{ job.location }}</p>
+                <p><strong>Stipend:</strong> {{ job.stipend }}</p>
+                <p>{{ job.description }}</p>
+                <form method="post" action="{{ url_for('apply_job', job_id=job.id) }}">
+                    <label>Cover Letter</label>
+                    <textarea name="cover_letter" rows="3" minlength="20" required></textarea>
+                    <button type="submit" class="btn">Apply</button>
+                </form>
+            </article>
+        {% else %}
+            <article class="card"><p>No active jobs currently.</p></article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="panel">
+    <h2>Your Applications</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Job</th>
+                    <th>Company</th>
+                    <th>Status</th>
+                    <th>Applied At</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for app in applications %}
+                    <tr>
+                        <td>{{ app.job.title }}</td>
+                        <td>{{ app.job.company.company_profile.company_name if app.job.company.company_profile else app.job.company.full_name }}</td>
+                        <td><span class="status status-{{ app.status }}">{{ app.status }}</span></td>
+                        <td>{{ app.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="4">No applications yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

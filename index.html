@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% block title %}CA Bridge - Home{% endblock %}
+{% block content %}
+<section class="hero hero-home">
+    <div>
+        <p class="section-kicker">Student-Company Recruitment Platform</p>
+        <h1>Connecting Students with Top Companies</h1>
+        <p class="section-subtitle">Discover relevant opportunities, build your profile, and get hired faster while companies find verified, job-ready talent.</p>
+        <div class="hero-actions">
+            <a class="btn" href="{{ url_for('student_page') }}">Find Jobs</a>
+            <a class="btn btn-outline" href="{{ url_for('company_page') }}">Hire Talent</a>
+        </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+        <div class="visual-card float-up">
+            <h4>Active Openings</h4>
+            <p>2,000+ roles across finance, tech, and consulting.</p>
+        </div>
+        <div class="visual-card float-down">
+            <h4>Top Match</h4>
+            <p>AI-based matching for faster hiring decisions.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section-block">
+    <h2>Platform Features</h2>
+    <div class="feature-grid four-col">
+        <article class="info-card">
+            <div class="icon-badge">SM</div>
+            <h3>Smart Job Matching</h3>
+            <p>Role recommendations based on profile strength and skills.</p>
+        </article>
+        <article class="info-card">
+            <div class="icon-badge">VC</div>
+            <h3>Verified Companies</h3>
+            <p>Apply confidently to employers reviewed by admin controls.</p>
+        </article>
+        <article class="info-card">
+            <div class="icon-badge">RB</div>
+            <h3>Resume Builder</h3>
+            <p>Create and improve recruiter-ready resumes in minutes.</p>
+        </article>
+        <article class="info-card">
+            <div class="icon-badge">AI</div>
+            <h3>AI Career Guidance</h3>
+            <p>Get smart suggestions for interview and growth strategy.</p>
+        </article>
+    </div>
+</section>
+
+<section class="section-block">
+    <div class="stats-bar">
+        <div class="stat-item"><strong>10,000+</strong><span>Students</span></div>
+        <div class="stat-item"><strong>500+</strong><span>Companies</span></div>
+        <div class="stat-item"><strong>2,000+</strong><span>Jobs Posted</span></div>
+        <div class="stat-item"><strong>1,500+</strong><span>Successful Placements</span></div>
+    </div>
+</section>
+
+<section class="section-block">
+    <h2>Student Success Stories</h2>
+    <div class="slider-track auto-slide">
+        <article class="testimonial-card">
+            <div class="avatar">AN</div>
+            <h4>Ananya Nair</h4>
+            <p class="meta">Delhi University</p>
+            <p>"I secured my first internship within two weeks through CA Bridge."</p>
+        </article>
+        <article class="testimonial-card">
+            <div class="avatar">RK</div>
+            <h4>Rohan Kumar</h4>
+            <p class="meta">Mumbai University</p>
+            <p>"The profile and matching system helped me reach top companies fast."</p>
+        </article>
+        <article class="testimonial-card">
+            <div class="avatar">SP</div>
+            <h4>Sneha Patel</h4>
+            <p class="meta">Christ University</p>
+            <p>"Clear process and genuine openings made job applications easy."</p>
+        </article>
+        <article class="testimonial-card">
+            <div class="avatar">AN</div>
+            <h4>Ananya Nair</h4>
+            <p class="meta">Delhi University</p>
+            <p>"I secured my first internship within two weeks through CA Bridge."</p>
+        </article>
+    </div>
+</section>
+
+<section class="cta-banner">
+    <h2>Start Your Career Journey Today</h2>
+    <div class="hero-actions">
+        <a class="btn" href="{{ url_for('register') }}">Register as Student</a>
+        <a class="btn btn-outline" href="{{ url_for('register') }}">Register as Company</a>
+    </div>
+</section>
+{% endblock %}
